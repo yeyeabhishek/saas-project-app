@@ -1,0 +1,22 @@
+databases:
+  - name: saas-project-db
+    databaseName: saas_project_app_production
+    user: saas_project_app
+    plan: free
+
+services:
+  - type: web
+    name: saas-project-app
+    runtime: ruby
+    plan: free
+    buildCommand: "./bin/render-build.sh"
+    startCommand: "bundle exec puma -C config/puma.rb"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: saas-project-db
+          property: connectionString
+      - key: RAILS_MASTER_KEY
+        sync: false
+      - key: RAILS_ENV
+        value: production
